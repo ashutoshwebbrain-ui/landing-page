@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igor Dze — Global Business Leader & Real Estate Strategist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C97A;
+            --gold-dim: #8B6914;
+            --navy: #040D1E;
+            --navy-mid: #071530;
+            --navy-card: #0A1D3A;
+            --blue-accent: #0A3060;
+            --text-primary: #F0EDE6;
+            --text-secondary: #9BA8BA;
+            --text-muted: #5A6780;
+            --border: rgba(201, 168, 76, 0.15);
+            --glass: rgba(7, 21, 48, 0.65);
+            --glow: rgba(201, 168, 76, 0.12);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16 px;
+        }
+
+        body {
+            background: white;
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+            mix-blend-mode: normal;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(201, 168, 76, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+        }
+
+        body:hover .cursor {
+            opacity: 1;
+        }
+
+        a:hover~.cursor,
+        button:hover~.cursor {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: white;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            border-radius: 2px;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 24px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.5s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            padding: 16px 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: black;
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--navy);
+            background: var(--gold);
+            padding: 10px 28px;
+            border: none;
+            cursor: none;
+            transition: all 0.3s ease;
+            clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        /* HERO */
+        #hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: white;
+            /* radial-gradient(ellipse 80% 60% at 70% 50%, rgba(10, 48, 96, 0.4) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 80% at 20% 60%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
+                linear-gradient(135deg, #040D1E 0%, #071530 40%, #0A1F40 70%, #040D1E 100%); */
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: white;
+            /* linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px); */
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            top: -100px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(10, 48, 96, 0.6) 0%, transparent 70%);
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            bottom: 100px;
+            left: -50px;
+            /* background: radial-gradient(circle, rgba(201, 168, 76, 0.07) 0%, transparent 70%); */
+            animation: orbFloat 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.05);
+            }
+        }
+
+        /* Animated city skyline */
+        .skyline {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 65%;
+            height: 70%;
+            opacity: 0.18;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 60px;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            max-width: 820px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .hero-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 520px;
+            margin-top: 28px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 48px;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .btn-primary {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--navy);
+            background: var(--gold);
+            padding: 16px 40px;
+            border: none;
+            cursor: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s ease;
+            clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-light);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(0);
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.25);
+        }
+
+        .btn-secondary {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: transparent;
+            padding: 15px 40px;
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            cursor: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s ease;
+            clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(201, 168, 76, 0.08);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 48px;
+            left: 60px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            opacity: 0;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scaleY(0.8);
+            }
+        }
+
+        .scroll-text {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            writing-mode: vertical-rl;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: white;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 32px 60px;
+        }
+
+        .stats-bar-inner {
+            max-width: 1300px;
+
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 8px 20px;
+            border-right: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+
+        .stat-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* SECTION COMMON */
+        section {
+            padding: 120px 60px;
+        }
+
+        .section-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgb(255, 153, 0);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.6rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        /* ABOUT */
+        #about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-image-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            /* background: linear-gradient(135deg, var(--navy-card) 0%, var(--blue-accent) 100%); */
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .about-image-frame::before {
+            content: 'ID';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12rem;
+            font-weight: 700;
+            color: rgba(201, 168, 76, 0.06);
+            position: absolute;
+            bottom: -20px;
+            right: -10px;
+            line-height: 1;
+        }
+
+        .about-image-inner {
+            position: absolute;
+            inset: 0;
+            background: white;
+            /* radial-gradient(ellipse 60% 80% at 50% 30%, rgba(10, 48, 96, 0.5) 0%, transparent 70%),
+                linear-gradient(180deg, transparent 50%, rgba(4, 13, 30, 0.8) 100%); */
+            display: flex;
+            align-items: flex-end;
+            padding: 32px;
+        }
+
+        .about-badge {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 16px 24px;
+        }
+
+        .about-badge-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .about-badge-text {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        .about-deco {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            z-index: -1;
+        }
+
+        .about-deco-2 {
+            position: absolute;
+            bottom: -15px;
+            left: -15px;
+            width: 80px;
+            height: 80px;
+            background: rgba(201, 168, 76, 0.05);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            z-index: -1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            margin-bottom: 20px;
+        }
+
+        .about-text p strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .pillar {
+            border: 1px solid rgb(209, 209, 209);
+            padding: 20px;
+            background: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.4s ease;
+        }
+
+        .pillar:hover::before {
+            height: 100%;
+        }
+
+        .pillar:hover {
+            border-color: rgba(201, 168, 76, 0.35);
+        }
+
+        .pillar-icon {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .pillar-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .pillar-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* SERVICES */
+        #services {
+            background: rgb(255, 255, 255);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: 60px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .service-card {
+            /* background: var(--navy); */
+            background-color: white;
+            padding: 48px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: none;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            /* background: linear-gradient(135deg, rgba(201, 168, 76, 0.06) 0%, transparent 60%); */
+            background: white;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .service-card:hover {
+            background: var(--navy-card);
+            transform: translateY(-4px);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover::after {
+            width: 100%;
+        }
+
+        .service-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: rgba(201, 168, 76, 0.1);
+            line-height: 1;
+            margin-bottom: 20px;
+            transition: color 0.4s ease;
+        }
+
+        .service-card:hover .service-num {
+            color: rgba(201, 168, 76, 0.2);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            /* background: rgba(10, 29, 58, 0.5); */
+            background: white;
+        }
+
+        .service-card:hover .service-icon {
+            border-color: var(--gold);
+            /* background: rgba(201, 168, 76, 0.1); */
+            background: white;
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .service-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            letter-spacing: 0.02em;
+        }
+
+        .service-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .service-arrow {
+            margin-top: 32px;
+            color: var(--gold);
+            font-size: 1.1rem;
+            display: block;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-arrow {
+            transform: translateX(8px);
+        }
+
+        /* GLOBAL */
+        #global {
+            background: rgb(221, 219, 219);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .global-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .map-container {
+            position: relative;
+        }
+
+        .map-svg {
+            width: 100%;
+            opacity: 0.7;
+        }
+
+        .map-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                r: 4;
+            }
+
+            50% {
+                opacity: 1;
+                r: 6;
+            }
+        }
+
+        .map-pulse-2 {
+            animation-delay: 0.5s;
+        }
+
+        .map-pulse-3 {
+            animation-delay: 1s;
+        }
+
+        .map-pulse-4 {
+            animation-delay: 1.5s;
+        }
+
+        .map-pulse-5 {
+            animation-delay: 0.8s;
+        }
+
+        .global-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .global-stat {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            background: rgb(255, 255, 255);
+            transition: all 0.3s ease;
+        }
+
+        .global-stat:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            background: rgb(255, 255, 255);
+        }
+
+        .global-stat-icon {
+            font-size: 1.6rem;
+            width: 56px;
+            height: 56px;
+            background: rgba(201, 168, 76, 0.08);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .global-stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .global-stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* RESULTS */
+        #results {
+            background: var(--navy);
+        }
+
+        .results-heading {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 80px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .result-card {
+            background: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease;
+        }
+
+        .result-card:hover {
+            background: rgb(196, 190, 190);
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            opacity: 0;
+            transition: opacity 0.4s, width 0.4s;
+        }
+
+        .result-card:hover::before {
+            opacity: 1;
+            width: 100%;
+        }
+
+        .result-bg-num {
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            color: rgba(201, 168, 76, 0.03);
+            bottom: -20px;
+            right: 20px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .result-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+
+        .result-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: black;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .result-desc {
+            font-size: 1rem;
+            color: black;
+            font-weight: 500;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        /* WHY */
+        #why {
+            background: linear-gradient(180deg, #ffffff 0%, var(--navy-mid) 100%);
+            ;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 100px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .why-left p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-top: 28px;
+        }
+
+        .why-items {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .why-item {
+            border: 1px solid var(--border);
+            padding: 32px;
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            background: rgba(10, 29, 58, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        .why-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(201, 168, 76, 0.06) 0%, transparent 50%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .why-item:hover::before {
+            transform: translateX(0);
+        }
+
+        .why-item:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+        }
+
+        .why-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: rgba(201, 168, 76, 0.3);
+            line-height: 1;
+            flex-shrink: 0;
+            min-width: 32px;
+            transition: color 0.4s;
+        }
+
+        .why-item:hover .why-num {
+            color: var(--gold);
+        }
+
+        .why-item-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .why-item-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* VIDEO CTA */
+        #video-section {
+            background: var(--navy-mid);
+            padding: 80px 60px;
+        }
+
+        .video-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .video-frame {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #071530 0%, #0A3060 100%);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: none;
+        }
+
+        .video-frame-inner {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 50% 50%, rgba(10, 48, 96, 0.7) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: none;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            border-radius: 50%;
+            animation: ripple 2s linear infinite;
+        }
+
+        .play-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(201, 168, 76, 0.15);
+            border-radius: 50%;
+            animation: ripple 2s linear infinite 0.7s;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        .play-btn:hover {
+            background: rgba(201, 168, 76, 0.15);
+            transform: scale(1.1);
+        }
+
+        .play-icon {
+            width: 0;
+            height: 0;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            border-left: 22px solid var(--gold);
+            margin-left: 6px;
+        }
+
+        .video-grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 168, 76, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .video-text p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .video-quote {
+            border-left: 2px solid var(--gold);
+            padding-left: 24px;
+            margin-top: 32px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10, 48, 96, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: start;
+            margin-top: 60px;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 16px;
+            border: 1px solid var(--border);
+            background: rgba(10, 29, 58, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--gold);
+            border-color: rgba(201, 168, 76, 0.3);
+            background: rgba(10, 29, 58, 0.6);
+        }
+
+        .contact-link-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: rgba(201, 168, 76, 0.08);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(10, 29, 58, 0.5);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+            resize: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: rgba(201, 168, 76, 0.5);
+            background: rgba(10, 29, 58, 0.8);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.06);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-label {
+            position: absolute;
+            top: -10px;
+            left: 14px;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: var(--navy);
+            padding: 0 6px;
+        }
+
+        .form-textarea {
+            height: 140px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--gold);
+            color: var(--navy);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: none;
+            cursor: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+        }
+
+        .form-submit::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-light);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .form-submit:hover::after {
+            transform: translateX(0);
+        }
+
+        .form-submit span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy-card);
+            border-top: 1px solid var(--border);
+            padding: 28px 60px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: white;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* DIVIDER */
+        .gold-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 28px 0;
+        }
+
+        /* MOBILE NAV */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: none;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        /* ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+
+        @media (max-width: 1024px) {
+            nav {
+                padding: 20px 32px;
+            }
+
+            nav.scrolled {
+                padding: 14px 32px;
+            }
+
+            section {
+                padding: 80px 32px;
+            }
+
+            .hero-content {
+                padding: 0 32px;
+            }
+
+            .stats-bar {
+                padding: 24px 32px;
+            }
+
+            .about-grid,
+            .global-inner,
+            .contact-inner,
+            .why-grid,
+            .video-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .stats-bar-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item:nth-child(2) {
+                border-right: none;
+            }
+
+            footer {
+                padding: 32px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-scroll {
+                left: 32px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-headline {
+                font-size: 2.4rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo" style="color:black">Igor <span>Dze</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#global">Global</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#why">Why Igor</a></li>
+        </ul>
+        <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in
+            Touch</button>
+        <button class="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+
+
+        <div class="hero-content" style="
+    background-image: url('./assets/img/head.webp');
+    background-repeat: no-repeat;
+background-position: right 90% ;
+    background-size: contain;
+">
+            <div class="hero-eyebrow" id="heroEyebrow" style="font-size:18px; padding-top:20px;">Global Business &
+                Investment Leadership</div>
+            <h1 class="hero-headline" id="heroHeadline" style="color:black;">
+                Driving Global Growth Through <em>Strategic Investment</em> & Innovation.
+            </h1>
+            <p class="hero-sub" id="heroSub" style="color:black; width:30%;">
+                20+ years of global business leadership and real estate expertise — building bridges between vision and
+                exceptional returns.
+            </p>
+            <div class="hero-btns" id="heroBtns">
+                <a href="#contact" class="btn-primary"><span>Work With Me</span> <span>→</span></a>
+                <a href="#services" class="btn-secondary"><span>Explore Opportunities</span></a>
+            </div>
+        </div>
+
+        <div class="hero-scroll" id="heroScroll">
+            <div class="scroll-line"></div>
+            <span class="scroll-text" style="color:black;">Scroll to discover</span>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stats-bar-inner">
+            <div class="stat-item">
+                <span class="stat-num" data-target="20" data-suffix="+">0+</span>
+                <span class="stat-label" style="color: black;">Years of Expertise</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-target="150" data-suffix="+">0+</span>
+                <span class="stat-label" style="color: black;">Deals Executed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-target="35" data-suffix="+">0+</span>
+                <span class="stat-label" style="color: black;">Markets Served</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num" data-target="94" data-suffix="%">0%</span>
+                <span class="stat-label" style="color: black;">Client Success Rate</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" style="background-color: white;">
+        <div class="section-inner">
+            <div class="about-grid">
+                <div class="about-image-wrap reveal-left">
+                    <div class="about-image-frame"
+                        style="width:100%; padding-top:60%; position:relative; overflow:hidden; border-radius:20px;">
+
+                        <div class="about-image-inner" style="position:absolute; top:0; left:0; width:100%; height:100%;
+                background:url('./assets/img/Igor.jpg') center/cover no-repeat;">
+
+                            <div class="about-badge" style="position:absolute; bottom:20px; left:20px; color:#fff;">
+                                <div class="about-badge-year">2004</div>
+                                <div class="about-badge-text">Global career since</div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="about-deco"></div>
+                    <div class="about-deco-2"></div>
+                </div>
+                <div class="about-text reveal-right">
+                    <div class="section-tag">About Igor</div>
+                    <h2 class="section-title" style="color:black;">A Strategic Mind with a <em>Global Footprint</em>
+                    </h2>
+                    <div class="gold-divider"></div>
+                    <p style="color:black;">Igor Dze is a <strong style="color:black;">globally recognized business
+                            leader</strong> and real estate strategist
+                        with over two decades of experience navigating complex markets, forging high-value partnerships,
+                        and delivering measurable results across multiple continents.</p>
+                    <p style="color:black;">His expertise spans <strong style="color:black;">investment strategy, real
+                            estate development, risk
+                            management</strong>, and international business development — combining rigorous analytical
+                        discipline with the intuition of a seasoned market participant.</p>
+                    <p style="color:black;">From emerging markets to established financial centers, Igor brings a
+                        <strong style="color:rgb(8, 8, 8);">rare combination of
+                            local insight and global perspective</strong> that consistently unlocks opportunities others
+                        miss.
+                    </p>
+                    <div class="about-pillars">
+                        <div class="pillar">
+                            <div class="pillar-icon">🌐</div>
+                            <div class="pillar-title">Global Networks</div>
+                            <div class="pillar-desc" style="color:black;">Deep relationships across 35+ international
+                                markets</div>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon">📊</div>
+                            <div class="pillar-title">Strategic Precision</div>
+                            <div class="pillar-desc" style="color:black;">Data-driven decisions with human-centered
+                                leadership</div>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon">🏗️</div>
+                            <div class="pillar-title">Real Estate Mastery</div>
+                            <div class="pillar-desc" style="color:black;">10+ years in property investment and
+                                development</div>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon">🛡️</div>
+                            <div class="pillar-title">Risk Intelligence</div>
+                            <div class="pillar-desc" style="color:black;">Proven frameworks for navigating market
+                                volatility</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="padding:80px 20px; background:#f5f7fa;">
+        <div style="max-width:1200px; margin:auto;">
+
+            <div style="max-width:600px; margin-bottom:50px;">
+                <div style="font-size:14px; font-weight:600; color:#555; margin-bottom:10px;">
+                    What I Offer
+                </div>
+                <h2 style="font-size:36px; line-height:1.3; color:#111;">
+                    Specialized <em style="color:#007bff;">Services</em> for Serious Investors
+                </h2>
+            </div>
+
+            <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+            gap:25px;
+        ">
+
+                <!-- CARD -->
+                <div style="
+                background:rgba(255,255,255,0.7);
+                backdrop-filter:blur(10px);
+                border-radius:16px;
+                padding:25px;
+                position:relative;
+                transition:0.3s;
+                box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'"
+                    onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.08)'">
+                    <div style="font-size:12px; color:#999;">01</div>
+                    <div style="font-size:30px; margin:10px 0;">📈</div>
+                    <div style="font-size:20px; font-weight:600; color:#111;">Investment Strategy</div>
+                    <p style="font-size:14px; color:#555; margin-top:10px;">
+                        Bespoke investment roadmaps built around your risk profile, capital objectives, and market
+                        timing.
+                    </p>
+                    <div style="position:absolute; right:20px; bottom:20px; font-size:18px;">→</div>
+                </div>
+
+                <!-- CARD -->
+                <div style="
+                background:rgba(255,255,255,0.7);
+                backdrop-filter:blur(10px);
+                border-radius:16px;
+                padding:25px;
+                position:relative;
+                transition:0.3s;
+                box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'"
+                    onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.08)'">
+                    <div style="font-size:12px; color:#999;">02</div>
+                    <div style="font-size:30px; margin:10px 0;">🏢</div>
+                    <div style="font-size:20px; font-weight:600; color:#111;">Real Estate Funding</div>
+                    <p style="font-size:14px; color:#555; margin-top:10px;">
+                        Structuring and securing capital for commercial and residential developments globally.
+                    </p>
+                    <div style="position:absolute; right:20px; bottom:20px; font-size:18px;">→</div>
+                </div>
+
+                <!-- CARD -->
+                <div style="
+                background:rgba(255,255,255,0.7);
+                backdrop-filter:blur(10px);
+                border-radius:16px;
+                padding:25px;
+                position:relative;
+                transition:0.3s;
+                box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'"
+                    onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.08)'">
+                    <div style="font-size:12px; color:#999;">03</div>
+                    <div style="font-size:30px; margin:10px 0;">🤝</div>
+                    <div style="font-size:20px; font-weight:600; color:#111;">Business Development</div>
+                    <p style="font-size:14px; color:#555; margin-top:10px;">
+                        Expanding into new markets through strategic partnerships and global networking.
+                    </p>
+                    <div style="position:absolute; right:20px; bottom:20px; font-size:18px;">→</div>
+                </div>
+
+                <!-- CARD -->
+                <div style="
+                background:rgba(255,255,255,0.7);
+                backdrop-filter:blur(10px);
+                border-radius:16px;
+                padding:25px;
+                position:relative;
+                transition:0.3s;
+                box-shadow:0 10px 30px rgba(0,0,0,0.08);
+            " onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 40px rgba(0,0,0,0.12)'"
+                    onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.08)'">
+                    <div style="font-size:12px; color:#999;">04</div>
+                    <div style="font-size:30px; margin:10px 0;">🛡️</div>
+                    <div style="font-size:20px; font-weight:600; color:#111;">Risk Management</div>
+                    <p style="font-size:14px; color:#555; margin-top:10px;">
+                        Advanced risk mitigation strategies to protect capital while maximizing returns.
+                    </p>
+                    <div style="position:absolute; right:20px; bottom:20px; font-size:18px;">→</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- GLOBAL IMPACT -->
+    <section id="global">
+        <div class="section-inner">
+            <div class="global-inner">
+                <div class="reveal-left">
+                    <div class="section-tag">Geographic Reach</div>
+                    <h2 class="section-title" style="color:black">Operating Across <em>International</em> Markets</h2>
+                    <div class="gold-divider"></div>
+                    <p style="color: black; font-size: 1rem; line-height: 1.8; margin-bottom:40px;">
+                        With a presence spanning Europe, the Americas, Asia, and the Middle East, Igor has successfully
+                        closed deals in some of the world's most dynamic and complex markets.
+                    </p>
+                    <div class="global-stats">
+                        <div class="global-stat reveal" style="border-radius:20px ;">
+                            <div class="global-stat-icon">🌍</div>
+                            <div>
+                                <div class="global-stat-num">4 Continents</div>
+                                <div class="global-stat-label">Active deal flow and partnerships</div>
+                            </div>
+                        </div>
+                        <div class="global-stat reveal" style="border-radius:20px ;">
+                            <div class="global-stat-icon">🏙️</div>
+                            <div>
+                                <div class="global-stat-num">35+ Countries</div>
+                                <div class="global-stat-label">Network presence and market coverage</div>
+                            </div>
+                        </div>
+                        <div class="global-stat reveal" style="border-radius:20px ;">
+                            <div class="global-stat-icon">💱</div>
+                            <div>
+                                <div class="global-stat-num">12+ Currencies</div>
+                                <div class="global-stat-label">Multi-currency transaction expertise</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container reveal-right">
+                    <!-- World Map SVG -->
+                    <svg class="map-svg" viewBox="0 0 900 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Simplified world map outlines -->
+                        <!-- North America -->
+                        <path
+                            d="M 80 80 L 120 60 L 180 65 L 220 80 L 250 100 L 260 130 L 240 160 L 220 190 L 200 210 L 180 230 L 160 250 L 140 240 L 120 220 L 100 200 L 80 180 L 70 150 L 75 120 Z"
+                            fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.4)" stroke-width="1" />
+                        <!-- South America -->
+                        <path
+                            d="M 160 260 L 200 250 L 230 265 L 240 290 L 235 330 L 220 370 L 200 400 L 180 420 L 165 410 L 155 380 L 150 350 L 148 310 L 152 280 Z"
+                            fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.35)" stroke-width="1" />
+                        <!-- Europe -->
+                        <path
+                            d="M 380 60 L 430 55 L 470 65 L 490 80 L 480 100 L 460 110 L 440 120 L 420 115 L 400 105 L 385 90 L 378 75 Z"
+                            fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+                        <!-- Africa -->
+                        <path
+                            d="M 390 130 L 440 125 L 480 135 L 500 165 L 510 200 L 510 250 L 500 290 L 480 320 L 455 340 L 430 345 L 405 335 L 385 310 L 375 280 L 370 245 L 368 200 L 372 165 L 380 145 Z"
+                            fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.35)" stroke-width="1" />
+                        <!-- Asia -->
+                        <path
+                            d="M 500 55 L 580 50 L 660 60 L 720 75 L 760 90 L 780 115 L 760 140 L 720 155 L 680 160 L 640 155 L 600 145 L 560 135 L 520 120 L 500 100 L 490 80 Z"
+                            fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.4)" stroke-width="1" />
+                        <!-- Southeast Asia / Oceania -->
+                        <path d="M 680 175 L 720 170 L 750 185 L 745 205 L 720 215 L 695 205 L 682 190 Z"
+                            fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.35)" stroke-width="1" />
+                        <path d="M 760 250 L 820 240 L 850 255 L 855 280 L 840 300 L 810 305 L 780 295 L 762 275 Z"
+                            fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.35)" stroke-width="1" />
+                        <!-- Grid lines -->
+                        <line x1="0" y1="250" x2="900" y2="250" stroke="rgba(201,168,76,0.06)" stroke-width="1"
+                            stroke-dasharray="4 8" />
+                        <line x1="450" y1="0" x2="450" y2="500" stroke="rgba(201,168,76,0.06)" stroke-width="1"
+                            stroke-dasharray="4 8" />
+                        <line x1="0" y1="125" x2="900" y2="125" stroke="rgba(201,168,76,0.04)" stroke-width="1"
+                            stroke-dasharray="4 8" />
+                        <line x1="0" y1="375" x2="900" y2="375" stroke="rgba(201,168,76,0.04)" stroke-width="1"
+                            stroke-dasharray="4 8" />
+                        <line x1="225" y1="0" x2="225" y2="500" stroke="rgba(201,168,76,0.04)" stroke-width="1"
+                            stroke-dasharray="4 8" />
+                        <line x1="675" y1="0" x2="675" y2="500" stroke="rgba(201,168,76,0.04)" stroke-width="1"
+                            stroke-dasharray="4 8" />
+                        <!-- Connection lines -->
+                        <line x1="160" y1="150" x2="430" y2="85" stroke="rgba(201,168,76,0.2)" stroke-width="1"
+                            stroke-dasharray="3 6" />
+                        <line x1="430" y1="85" x2="640" y2="100" stroke="rgba(201,168,76,0.2)" stroke-width="1"
+                            stroke-dasharray="3 6" />
+                        <line x1="430" y1="85" x2="450" y2="220" stroke="rgba(201,168,76,0.15)" stroke-width="1"
+                            stroke-dasharray="3 6" />
+                        <line x1="160" y1="150" x2="190" y2="300" stroke="rgba(201,168,76,0.15)" stroke-width="1"
+                            stroke-dasharray="3 6" />
+                        <!-- Pulse dots - key cities -->
+                        <circle class="map-pulse" cx="160" cy="150" r="5" fill="var(--gold)" opacity="0.8" />
+                        <circle cx="160" cy="150" r="10" fill="none" stroke="var(--gold)" stroke-width="1"
+                            opacity="0.3" />
+                        <circle class="map-pulse map-pulse-2" cx="430" cy="85" r="5" fill="var(--gold)" opacity="0.8" />
+                        <circle cx="430" cy="85" r="10" fill="none" stroke="var(--gold)" stroke-width="1"
+                            opacity="0.3" />
+                        <circle class="map-pulse map-pulse-3" cx="640" cy="100" r="5" fill="var(--gold)"
+                            opacity="0.8" />
+                        <circle cx="640" cy="100" r="10" fill="none" stroke="var(--gold)" stroke-width="1"
+                            opacity="0.3" />
+                        <circle class="map-pulse map-pulse-4" cx="450" cy="220" r="4" fill="var(--gold)"
+                            opacity="0.7" />
+                        <circle cx="450" cy="220" r="8" fill="none" stroke="var(--gold)" stroke-width="1"
+                            opacity="0.3" />
+                        <circle class="map-pulse map-pulse-5" cx="190" cy="300" r="4" fill="var(--gold)"
+                            opacity="0.6" />
+                        <circle cx="190" cy="300" r="8" fill="none" stroke="var(--gold)" stroke-width="1"
+                            opacity="0.3" />
+                        <circle class="map-pulse" cx="720" cy="175" r="4" fill="var(--gold)" opacity="0.6" />
+                        <!-- Labels -->
+                        <text x="140" y="172" fill="rgba(201,168,76,0.7)" font-size="9" font-family="Syne, sans-serif"
+                            letter-spacing="1">NEW YORK</text>
+                        <text x="405" y="78" fill="rgba(201,168,76,0.7)" font-size="9" font-family="Syne, sans-serif"
+                            letter-spacing="1">LONDON</text>
+                        <text x="615" y="93" fill="rgba(201,168,76,0.7)" font-size="9" font-family="Syne, sans-serif"
+                            letter-spacing="1">DUBAI</text>
+                        <text x="425" y="235" fill="rgba(201,168,76,0.7)" font-size="9" font-family="Syne, sans-serif"
+                            letter-spacing="1">NAIROBI</text>
+                        <text x="168" y="316" fill="rgba(201,168,76,0.7)" font-size="9" font-family="Syne, sans-serif"
+                            letter-spacing="1">S. PAULO</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- gallery -->
+    <section style="background:#f5f7fa; padding:60px 20px;">
+       
+
+        <div style="max-width:1100px; margin:auto;">
+
+            <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+            gap:15px;
+        ">
+
+                <!-- ITEM -->
+                <div style="
+                aspect-ratio:1/1;
+                overflow:hidden;
+                border-radius:12px;
+            ">
+                    <img src="./assets/img/img2.png" style="width:100%; height:100%; object-fit:cover;">
+
+                </div>
+
+                <!-- ITEM -->
+                <div style="
+                aspect-ratio:1/1;
+                overflow:hidden;
+                border-radius:12px;
+            ">
+                    <video src="./assets/img/NEVER FORGET WHY WE WORK HARD 👨_👩_👧_👦.mp4" autoplay muted loop
+                        playsinline style="width:100%; height:100%; object-fit:cover;">
+                    </video>
+                </div>
+                <img src="./assets/img/img4.png"
+                    style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+
+                <!-- BIG VERTICAL (Reel Style) -->
+                <div style="
+                grid-row: span 2;
+                aspect-ratio:9/16;
+                overflow:hidden;
+                border-radius:12px;
+            ">
+                    <video src="./assets/img/WELCOME TO @leonardo.miami.mp4" autoplay muted loop playsinline
+                        style="width:100%; height:100%; object-fit:cover;">
+                    </video>
+                </div>
+
+                <!-- ITEM -->
+                <div style="
+                aspect-ratio:1/1;
+                overflow:hidden;
+                border-radius:12px;
+            ">
+                    <img src="./assets/img/img2.png"
+                        style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+                </div>
+
+                <!-- ITEM -->
+                <div style="
+                aspect-ratio:1/1;
+                overflow:hidden;
+                border-radius:12px;
+            ">
+                    <img src="./assets/img/img1 (2).png"
+                        style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+
+                </div>
+                <!-- ITEM -->
+                <div style="
+                aspect-ratio:1/1;
+                overflow:hidden;
+                border-radius:12px;
+            ">
+                    <img src="./assets/img/img5.png"
+                        style="width:100%; height:100%; object-fit:cover; object-position:center top;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results">
+        <div class="section-inner">
+            <div class="results-heading reveal">
+                <div class="section-tag" style="justify-content:center;">Proven Performance</div>
+                <h2 class="section-title">Numbers That <em>Speak</em> for Themselves</h2>
+            </div>
+            <div class="results-grid">
+                <div class="result-card reveal">
+                    <div class="result-bg-num">150</div>
+                    <span class="result-num" data-target="150" data-suffix="+">0</span>
+                    <span class="result-label">Deals Closed</span>
+                    <p class="result-desc">Across real estate, private equity, and international business transactions
+                    </p>
+                </div>
+                <div class="result-card reveal">
+                    <div class="result-bg-num">2B</div>
+                    <span class="result-num" data-target="2" data-prefix="$" data-suffix="B+">$0</span>
+                    <span class="result-label">Capital Managed</span>
+                    <p class="result-desc">Total assets managed and advised across a diverse global portfolio</p>
+                </div>
+                <div class="result-card reveal">
+                    <div class="result-bg-num">94</div>
+                    <span class="result-num" data-target="94" data-suffix="%">0</span>
+                    <span class="result-label">ROI Success Rate</span>
+                    <p class="result-desc">Percentage of investment strategies that met or exceeded projected returns
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY IGOR -->
+    <section id="why" style="background-color: white;;">
+        <div class="section-inner">
+            <div class="why-grid">
+                <div class="reveal-left">
+                    <div class="section-tag">The Igor Advantage</div>
+                    <h2 class="section-title" style="color:black;">Why Choose <em>Igor</em></h2>
+                    <div class="gold-divider"></div>
+                    <p style="color:black;"> Igor Dze doesn't just advise — he partners, executes, and delivers. His
+                        approach merges the
+                        discipline of institutional investment with the agility of a seasoned entrepreneur.</p>
+                    <p style="margin-top:16px; color: black ;">With relationships that span boardrooms and borders, Igor
+                        brings unique
+                        deal flow and a zero-compromise standard of excellence to every engagement.</p>
+                </div>
+                <div class="why-items">
+                    <div class="why-item reveal">
+                        <div class="why-num">01</div>
+                        <div>
+                            <div class="why-item-title" style="color:black;">Strategic Thinking at Scale</div>
+                            <p class="why-item-desc" style="color:black; font-size: 16px;;">Igor synthesizes macro trends, micro
+                                fundamentals, and human
+                                dynamics to build strategies that survive market cycles and deliver lasting value.</p>
+                        </div>
+                    </div>
+                    <div class="why-item reveal">
+                        <div class="why-num">02</div>
+                        <div>
+                            <div class="why-item-title" style="color:black;">Unmatched Global Network</div>
+                            <p class="why-item-desc" style="color:black; font-size: 16px;;">Decades of relationship-building across
+                                finance, government, and
+                                real estate sectors give clients access to opportunities unavailable through
+                                conventional channels.</p>
+                        </div>
+                    </div>
+                    <div class="why-item reveal">
+                        <div class="why-num">03</div>
+                        <div>
+                            <div class="why-item-title">Proven Execution</div>
+                            <p class="why-item-desc" style="color:white; font-size: 16px;;">Vision without execution is noise. Igor has a
+                                track record of
+                                closing complex, multi-jurisdictional deals on time, on terms, and to exceptional
+                                standards.</p>
+                        </div>
+                    </div>
+                    <div class="why-item reveal">
+                        <div class="why-num">04</div>
+                        <div>
+                            <div class="why-item-title">Investor-First Philosophy</div>
+                            <p class="why-item-desc" style="color:white; font-size: 16px;;">Every recommendation is filtered through a
+                                single lens: what
+                                maximizes returns while protecting capital. Your interests always come first.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section id="video-section" style="padding:100px 60px;">
+        <div class="video-inner">
+            <div class="video-frame reveal-left" style="position:relative; overflow:hidden;">
+
+                <div class="video-grid-overlay" style="position:absolute; inset:0; z-index:2;"></div>
+
+                <div class="video-frame-inner" style="position:relative; width:100%; height:100%;">
+
+                    <!-- VIDEO -->
+                    <video src="./assets/img/NEVER FORGET WHY WE WORK HARD 👨_👩_👧_👦.mp4" muted loop playsinline
+                        style="width:100%; height:100%; object-fit:cover;">
+                    </video>
+
+                    <!-- PLAY BUTTON -->
+                    <div class="play-btn"
+                        onclick="this.previousElementSibling.paused ? this.previousElementSibling.play() : this.previousElementSibling.pause()"
+                        style="
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        z-index:3;
+        cursor:pointer;
+
+        width:80px;
+        height:80px;
+        border-radius:50%;
+        background:rgba(0,0,0,0.5);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        backdrop-filter:blur(6px);
+    ">
+
+                        <div class="play-icon" style="
+        width:0;
+        height:0;
+        border-left:22px solid white;
+        border-top:14px solid transparent;
+        border-bottom:14px solid transparent;
+        margin-left:5px;
+    "></div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="video-text reveal-right">
+                <div class="section-tag">Igor's Story</div>
+                <h2 class="section-title">Hear It From <em>Igor</em> Directly</h2>
+                <div class="gold-divider"></div>
+                <p>In this introduction, Igor shares the principles that have guided his two-decade career — the risks
+                    he took, the lessons learned in challenging markets, and what truly drives exceptional investment
+                    outcomes.</p>
+                <blockquote class="video-quote">
+                    "The best investments aren't found — they're built through insight, relationships, and the
+                    discipline to act when others hesitate."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-inner">
+            <div class="reveal" style="max-width:600px;">
+                <div class="section-tag">Get In Touch</div>
+                <h2 class="section-title" style="color:black;">Let's Build Your Next <em>Investment</em></h2>
+                <div class="gold-divider"></div>
+            </div>
+            <div style="
+    display:flex;
+    flex-wrap:wrap;
+    gap:50px;
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+    background:#f5f7fa;
+">
+
+                <!-- LEFT SIDE -->
+                <div style="flex:1 1 400px;">
+
+                    <p style="
+            color:#333;
+            font-size:16px;
+            line-height:1.6;
+            margin-bottom:30px;
+        ">
+                        Whether you're exploring a new market, structuring a complex deal, or seeking a trusted advisor
+                        to navigate international investment opportunities — Igor is ready to engage.
+                    </p>
+
+                    <div style="display:flex; flex-direction:column; gap:15px;">
+
+                        <!-- LINK -->
+                        <a href="mailto:igor@igordze.com" style="
+                display:flex;
+                align-items:center;
+                gap:15px;
+                padding:15px 18px;
+                border-radius:12px;
+                background:#fff;
+                text-decoration:none;
+                box-shadow:0 8px 20px rgba(0,0,0,0.06);
+                transition:0.3s;
+            " onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+                            <div style="font-size:20px;">✉</div>
+                            <div>
+                                <div style="font-weight:600; color:#111;">Email</div>
+                                <div style="font-size:13px; color:#666;">igor@igordze.com</div>
+                            </div>
+                        </a>
+
+                        <!-- LINK -->
+                        <a href="#" style="
+                display:flex;
+                align-items:center;
+                gap:15px;
+                padding:15px 18px;
+                border-radius:12px;
+                background:#fff;
+                text-decoration:none;
+                box-shadow:0 8px 20px rgba(0,0,0,0.06);
+                transition:0.3s;
+            " onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+                            <div style="font-size:20px;">💼</div>
+                            <div>
+                                <div style="font-weight:600; color:#111;">LinkedIn</div>
+                                <div style="font-size:13px; color:#666;">linkedin.com/in/igordze</div>
+                            </div>
+                        </a>
+
+                        <!-- LINK -->
+                        <a href="#" style="
+                display:flex;
+                align-items:center;
+                gap:15px;
+                padding:15px 18px;
+                border-radius:12px;
+                background:#fff;
+                text-decoration:none;
+                box-shadow:0 8px 20px rgba(0,0,0,0.06);
+                transition:0.3s;
+            " onmouseover="this.style.transform='translateX(5px)'" onmouseout="this.style.transform='none'">
+                            <div style="font-size:20px;">📞</div>
+                            <div>
+                                <div style="font-weight:600; color:#111;">Book a Call</div>
+                                <div style="font-size:13px; color:#666;">Schedule a 30-minute call</div>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <!-- RIGHT SIDE FORM -->
+                <div style="
+        flex:1 1 500px;
+        background:#ffffffcc;
+        backdrop-filter:blur(10px);
+        padding:30px;
+        border-radius:16px;
+        box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    ">
+
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+
+                        <!-- INPUT -->
+                        <div>
+                            <label style="font-size:13px; color:#555;">Full Name</label>
+                            <input type="text" placeholder="Your full name" style="
+                    width:100%;
+                    padding:12px 14px;
+                    margin-top:6px;
+                    border-radius:8px;
+                    border:1px solid #ddd;
+                    outline:none;
+                ">
+                        </div>
+
+                        <!-- INPUT -->
+                        <div>
+                            <label style="font-size:13px; color:#555;">Email Address</label>
+                            <input type="email" placeholder="you@company.com" style="
+                    width:100%;
+                    padding:12px 14px;
+                    margin-top:6px;
+                    border-radius:8px;
+                    border:1px solid #ddd;
+                    outline:none;
+                ">
+                        </div>
+
+                        <!-- INPUT -->
+                        <div>
+                            <label style="font-size:13px; color:#555;">Subject</label>
+                            <input type="text" placeholder="Investment opportunity..." style="
+                    width:100%;
+                    padding:12px 14px;
+                    margin-top:6px;
+                    border-radius:8px;
+                    border:1px solid #ddd;
+                    outline:none;
+                ">
+                        </div>
+
+                        <!-- TEXTAREA -->
+                        <div>
+                            <label style="font-size:13px; color:#555;">Message</label>
+                            <textarea placeholder="Tell me about your goals..." style="
+                    width:100%;
+                    padding:12px 14px;
+                    margin-top:6px;
+                    border-radius:8px;
+                    border:1px solid #ddd;
+                    min-height:120px;
+                    resize:none;
+                    outline:none;
+                "></textarea>
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button style="
+                padding:14px;
+                border:none;
+                border-radius:10px;
+                background:#007bff;
+                color:#fff;
+                font-weight:600;
+                cursor:pointer;
+                transition:0.3s;
+            " onmouseover="this.style.background='#0056d2'" onmouseout="this.style.background='#007bff'">
+                            Send Message →
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">Igor <span>Dze</span></div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="footer-copy">© 2024 Igor Dze. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cursor.style.left = mx + 'px';
+            cursor.style.top = my + 'px';
+        });
+        function animateRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+        document.querySelectorAll('a, button, .service-card, .why-item, .pillar, .global-stat').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '20px'; cursor.style.height = '20px';
+                ring.style.width = '60px'; ring.style.height = '60px';
+                ring.style.borderColor = 'rgba(201,168,76,0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '12px'; cursor.style.height = '12px';
+                ring.style.width = '40px'; ring.style.height = '40px';
+                ring.style.borderColor = 'rgba(201,168,76,0.5)';
+            });
+        });
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Hero animations
+        gsap.to('#heroEyebrow', { opacity: 1, y: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.to('#heroHeadline', { opacity: 1, y: 0, duration: 1.2, delay: 0.6, ease: 'power3.out' });
+        gsap.to('#heroSub', { opacity: 1, y: 0, duration: 1, delay: 0.9, ease: 'power3.out' });
+        gsap.to('#heroBtns', { opacity: 1, y: 0, duration: 1, delay: 1.1, ease: 'power3.out' });
+        gsap.to('#heroScroll', { opacity: 1, duration: 1, delay: 1.6, ease: 'power2.out' });
+
+        // Stats bar
+        gsap.to('.stat-item', {
+            opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out',
+            scrollTrigger: { trigger: '.stats-bar', start: 'top 85%' }
+        });
+
+        // Counter animation
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const prefix = el.dataset.prefix || '';
+            let start = 0;
+            const duration = 2000;
+            const step = (timestamp) => {
+                if (!start) start = timestamp;
+                const progress = Math.min((timestamp - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = prefix + Math.floor(eased * target) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+
+        ScrollTrigger.create({
+            trigger: '.stats-bar', start: 'top 80%',
+            onEnter: () => document.querySelectorAll('.stats-bar .stat-num').forEach(animateCounter)
+        });
+        ScrollTrigger.create({
+            trigger: '#results', start: 'top 70%',
+            onEnter: () => document.querySelectorAll('.result-num').forEach(animateCounter)
+        });
+
+        // Reveal animations
+        gsap.utils.toArray('.reveal').forEach(el => {
+            gsap.to(el, {
+                opacity: 1, y: 0, duration: 0.9, ease: 'power2.out',
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+        gsap.utils.toArray('.reveal-left').forEach(el => {
+            gsap.to(el, {
+                opacity: 1, x: 0, duration: 1, ease: 'power2.out',
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+        gsap.utils.toArray('.reveal-right').forEach(el => {
+            gsap.to(el, {
+                opacity: 1, x: 0, duration: 1, ease: 'power2.out',
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+
+        // Parallax skyline
+        gsap.to('.skyline', {
+            y: -120,
+            ease: 'none',
+            scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
+        });
+
+        // Stagger service cards
+        gsap.utils.toArray('.service-card').forEach((card, i) => {
+            gsap.from(card, {
+                opacity: 0, y: 50, duration: 0.8, delay: i * 0.1, ease: 'power2.out',
+                scrollTrigger: { trigger: card, start: 'top 88%' }
+            });
+        });
+
+        // Form focus animation
+        document.querySelectorAll('.form-input, .form-textarea').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.querySelector('.form-label').style.color = 'var(--gold-light)';
+            });
+            input.addEventListener('blur', function () {
+                this.parentElement.querySelector('.form-label').style.color = 'var(--gold)';
+            });
+        });
+
+        // Form submit
+        document.querySelector('.form-submit').addEventListener('click', function () {
+            const span = this.querySelector('span');
+            span.textContent = 'Message Sent ✓';
+            this.style.background = 'rgba(201,168,76,0.8)';
+            setTimeout(() => {
+                span.textContent = 'Send Message →';
+                this.style.background = '';
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
